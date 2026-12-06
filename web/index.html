@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+    <head>
+        <title>Index</title>
+        <meta charset="UTF-8">
+        <link rel="shortcut icon" href="./img/logo (2).png">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="css/master.css">
+        <link rel="stylesheet" type="text/css" href="css/loadingPage.css">
+        <link rel="stylesheet" type="text/css" href="css/loginCSS.css">
+        <link href="https://fonts.googleapis.com/css?family=Baloo|Baloo+Bhaina|Open+Sans|Roboto+Slab|Roboto:400,900" rel="stylesheet">
+        <script src="js/logic.js"></script>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous"
+        <script src="img/https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+        <script src="img/https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+        <script src="img/https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+        <script src='https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js'></script>
+        <script src="js/logic.js"></script>
+	<script>
+		var xd = false;
+//bb y no bb son para que al poner el mouse en el div no se recargue este
+		function bb(){
+			xd=true;
+		}
+		function nobb(){
+			xd=false;
+		}
+//Limpia el textarea del mensaje
+		function limpiar_datos(){
+			document.getElementById("mensaje").value="";
+		}
+//Envía al php los datos del mensaje
+		function enviar_insert(){
+                    var mgs = document.getElementById("mensaje").value;
+                    var parametros = {
+                        "nombre" : "Usuario No Registrado",
+			"message" : mgs,
+			"pconsulta" : "consulta"
+			};
+                    $.ajax({
+                        data: parametros,
+                         url: "http://localhost:8010/PHPP2U/chat.php",
+                        type: "POST",
+                    });
+                    mostrar();
+		    limpiar_datos();
+		}
+//Guardar el emoticono  
+		function emote(path){
+                    var paths = "[1]."+path.toString();
+                    var parametros = {
+                        "nombre" : "Usuario No Registrado",
+			"path" : paths,
+			"pconsulta" : "emoticono"
+                    };
+                    $.ajax({
+                        data: parametros,
+                        url: "http://localhost:8010/PHPP2U/chat.php",
+                        type: "POST",
+                    });
+                    mostrar();
+                    limpiar_datos();
+		}
+                
+		setInterval("mostrar()",300);
+		mostrar();
+                
+		function mostrar(){
+                    var parametrosS = {
+                        "pconsulta":"mostrar_mensajess"
+                    };
+                    $.ajax({
+                        data: parametrosS,
+                        url: "http://localhost:8010/PHPP2U/chat.php",
+                    type: "POST",
+                    beforesend : function(){},
+                    success: function(response){
+                        document.getElementById("msg").innerHTML=response;	
+                        if(xd==false){
+                            var abajo = $("#msg").prop('scrollHeight');
+                            $("#msg").scrollTop(abajo);
+                        }
+                    }
+                    });
+                }
+        </script>
+<!--El mejor CSS de tu vida :v-->
+        <style type="text/css">
+            ul,li{
+                list-style: none;
+		}
+            #header{
+                width: 500px;
+		height: 300px;
+                float: right;
+            }
+            .dos{
+		text-decoration: none;
+		padding: 1px 2px;
+		display: block;
+            }
+            .uno > .dos{
+		float: left;
+            }
+            .dos li a {
+		background-color: #434343;
+            }
+            #header li ul {
+		display: flex;
+		position: relative;
+            }
+            #msg{ 
+                width: 400px; 
+
+                float:right; 
+            } 
+            #principal{ 
+                padding: 4 4 4 4px; 
+                margin-right: 410px; 
+            }
+            #emojis
+            {
+                width: 70%;
+                margin-right: 15%;
+                float: right;
+            }
+	</style>
+    </head>
+    <body style="background-image: url(img/fondo.jpg); background-attachment: fixed;zoom: 80%;">
+<!--Contenedor de carga-->
+        <div id="contenedor_carga">
+		<div id="carga">	
+		</div>
+	</div>
+<!--Encabezado-->
+        <nav style="width: 100%; height: 20%; display: flex; background-color: rgba(0,0,0,.3); color: rgb(255,255,255);">
+            <div style="width: 50%; padding-left: 15%; " class="big">PAPER 2-U</div>
+            <div style="width: 50%; font-size: 100%; padding-right: 15%; float: right; margin-top: 24px;">
+	 	<a href="register.html" class="nav-item" style="padding: 3%; margin-top: 5%; text-decoration: none; color: white;">Registrarse</a>
+                <a href="login.html" class="nav-item" style="padding: 3%; margin-top: 5%; text-decoration: none; color: white;">Iniciar Sesion</a>
+                <a href="simulator.jsp" class="nav-item" style="margin-right: 10%; padding: 3%;  text-decoration: none; color: white;">Simulador</a>
+            </div>
+	</nav> 
+
+
+<!--<header>
+            <br>
+            <div class="button">
+                <a href="register.html"><input type="button" value="Registrarse"></a>
+                <a href="login.html"><input type="button" value="Iniciar Sesión"></a>
+                <a href="simulator.jsp"><input type="button" value="Simulador"></a>
+            </div>
+            
+                <img src="img/Insert logo" align="left">
+            <br>
+        </header>-->
+
+
+<!--Cuerpo del index-->
+
+<div style="width: 60%; margin-left: 5%;padding-left: 2%; padding-right: 2%; padding-top: 2%; padding-bottom: 1%; background-color: rgba(0,160,255, .9); border-color: red; color: white; margin-top: 20px; position: absolute;">
+    <h1>Bienvenido a Paper To You</h1>
+    <br>
+    <h2>¿Qué te brindamos?</h2>
+    <br>
+    <h4 style="text-align: center;">Paper To You (P2U) es un servicio creado por HyperSoftCode SA. De CV.</h4>
+   <br><h4 style="text-align: justify;">El servicio va dirijido a aquellos dueños de papelerías y para los nuevos emprendedores de la misma.
+Proporcionamos un simulador el cual le ayudará al usuario a saber cuál es el mejor lugar en la delegación Magdalena Contreras localizada en la ciudad de México exclusivamente para invertir en su papelería, en el caso que el usuario no tengo ningún negocio establecido También es de suma importancia que sepa que el simulador solamente tendrá un porcentaje de acertividad del 90% sin embargo este simulador solamente cubre 2 años (Período 2019-2021).
+</h4>
+        <br>
+        <h4 style="text-align: justify;">
+            <ul>
+                <li>•	No nos hacemos responsables por la situación en la que el usuario no considere estos puntos, cabe mencionar que tiene un 5 % de inexactitud por lo tanto los resultados no pueden ser correctos </li>
+                <li>•	La empresa sugiere introducir datos reales, de lo contrario el simulador arrojará datos erróneos y de la misma manera la empresa no se hace responsable de estos resultados.</li>
+            </ul>
+        </h4>
+        
+        <h4 style="text-align: justify;">A demás para aquellos usuarios que ya cuenten con un negocio de papelerías establecido nuestro software le brinda la manera de él poder hacer un correcto gestionamiento de sus productos así como de los gastos que el usuario tiene día a día. Cabe mencionar que el sistema también le brindará proyecciones, tabulaciones, y stocks de la venta de sus productos en determinado período de tiempo.</h4>
+        <br><br><h2>¿Quiénes somos HyperSoftCode S.A de C.V.</h2><br>
+        <h4 style="text-align: justify;">Es una empresa fundada con el fin de brindar una mejora a la comunidad por medio de sistemas que ayuden a sus negocios y de esta manera mejorar los salarios de los ciudadanos que habitan en la ciudad de México.</h4>
+        <br>
+        <br>
+        <br>
+        <br>
+        
+        <h5>Cualquier duda o aclaración.
+            <br>
+            <br>Teléfonos: 69436943
+            <br>&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 218293543
+            <br>
+            <br>
+        O mandemos un correo a hypersoftcode@gmail.com.</h5>
+        
+</div>
+
+<!--Div del chat-->
+<div style="background: rgba(0,200,255, .8); color: white; width: 27%; float: right; height: 690px; position: static; margin-right: 30px; margin-top: 20px;">
+            <div id="chat_container">
+                <br>
+
+<!--Div donde va el textarea de los menajes-->
+		<div id=header>
+<!--Div del área de los mensajes-->
+                <div id="msg" style="width:350px; height:280px; border:1px;  border-radius: 5px;transform: translateX(-50px); overflow-x: hidden; position: relative; overflow-y: auto;right: 0px;border: 1px;" onmouseover="bb()" onmouseout="nobb()"></div>
+                
+                <br>
+                <br>
+                    <br><textarea style="resize: none;margin-right: auto;padding-right: 0;position: relative;transform: translateX(140px);" name="mensaje" id="mensaje" maxlength="200" cols="30" rows="5" onkeypress="if(event.keyCode==13){enviar_insert();return false;}"></textarea>
+                    <br>
+                    <br><input type="button" name="enviar" style="margin-left: 37%; width: 30%;" onclick="enviar_insert();" id="enviar" value="Enviar"> 
+                    <br>
+<!--Listas con las imágenes de cada emoticono-->
+<section id="emojis" style="margin:auto;">
+<br>
+                    <ul class="uno"><li class="dos"><img align="right" onclick="emote(1)" vspace="5" hspace="10" src="img/Emoticonos/angry.png"><img align="right" onclick="emote(2)" vspace="5" hspace="10" src="img/Emoticonos/angry-1.png"><img align="right" onclick="emote(3)" vspace="5" hspace="10" src="img/Emoticonos/bored.png"><img align="right" onclick="emote(4)" vspace="5" hspace="10" src="img/Emoticonos/bored-1.png"><img align="right" onclick="emote(5)" vspace="5" hspace="10" src="img/Emoticonos/crying.png"><img align="right" onclick="emote(6)" vspace="5" hspace="10" src="img/Emoticonos/crying-1.png">
+                    <img align="right" onclick="emote(7)" vspace="5" hspace="10" src="img/Emoticonos/embarrassed.png"><img align="right" onclick="emote(8)" vspace="5" hspace="10" src="img/Emoticonos/emoticons.png"><img align="right" onclick="emote(9)" vspace="5" hspace="10" src="img/Emoticonos/happy.png"></li></ul>
+
+<br>
+
+                    <ul class="uno"><li class="dos"><img align="right" onclick="emote(10)" vspace="5" hspace="10" src="img/Emoticonos/happy-1.png"><img align="right" onclick="emote(11)" vspace="5" hspace="10" src="img/Emoticonos/happy-2.png"><img align="right" onclick="emote(12)" vspace="5" hspace="10" src="img/Emoticonos/happy-3.png"><img align="right" onclick="emote(13)" vspace="5" hspace="10" src="img/Emoticonos/happy-4.png"><img align="right" onclick="emote(14)" vspace="5" hspace="10" src="img/Emoticonos/ill.png"><img align="right" onclick="emote(15)" vspace="5" hspace="10" src="img/Emoticonos/in-love.png">
+                    <img align="right" onclick="emote(16)" vspace="5" hspace="10" src="img/Emoticonos/kissing.png"><img align="right" onclick="emote(17)" vspace="5" hspace="10" src="img/Emoticonos/mad.png"><img align="right" onclick="emote(18)" vspace="5" hspace="10" src="img/Emoticonos/nerd.png"></li></ul>
+
+<br>
+
+                    <ul class="uno"><li class="dos"><img align="right" onclick="emote(19)" vspace="5" hspace="10" src="img/Emoticonos/ninja.png"><img align="right" onclick="emote(20)" vspace="5" hspace="10" src="img/Emoticonos/quiet.png"><img align="right" onclick="emote(21)" vspace="5" hspace="10" src="img/Emoticonos/sad.png"><img align="right" onclick="emote(22)" vspace="5" hspace="10" src="img/Emoticonos/secret.png"><img align="right" onclick="emote(23)" vspace="5" hspace="10" src="img/Emoticonos/smart.png"><img align="right" onclick="emote(24)" vspace="5" hspace="10" src="img/Emoticonos/smile.png">
+                    <img align="right" onclick="emote(25)" vspace="5" hspace="10" src="img/Emoticonos/smiling.png"><img align="right" onclick="emote(26)" vspace="5" hspace="10" src="img/Emoticonos/surprised.png"><img align="right" onclick="emote(27)" vspace="5" hspace="10" src="img/Emoticonos/surprised-1.png"></li></ul>
+<br>
+                    <ul class="uno"><li class="dos"><img align="right" onclick="emote(28)" vspace="5" hspace="10" src="img/Emoticonos/suspicious.png"><img align="right" onclick="emote(29)" vspace="5" hspace="10" src="img/Emoticonos/suspicious-1.png"><img align="right" onclick="emote(30)" vspace="5" hspace="10" src="img/Emoticonos/tongue-out.png"><img align="right" onclick="emote(31)" vspace="5" hspace="10" src="img/Emoticonos/tongue-out-1.png"><img align="right" onclick="emote(32)" vspace="5" hspace="10" src="img/Emoticonos/unhappy.png"><img align="right" onclick="emote(33)" vspace="5" hspace="10" src="img/Emoticonos/wink.png"></li></ul>
+</section>                    
+                </div>
+                </div>
+</div>
+            
+            
+<!--Pie de página-->
+        
+        <script>
+//Script para cargar el contenedor de la carga :vvvvv
+            window.onload = function() {
+		var contenedor = document.getElementById("contenedor_carga");
+		contenedor.style.visibility = 'hidden';
+		contenedor.style.opacity = '.5';
+		};
+        </script>
+        
+    </body>
+</html>
