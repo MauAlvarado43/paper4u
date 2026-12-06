@@ -1,27 +1,27 @@
 # Paper4U
 
-Sistema web para papelerías, hecho en 2019 por el equipo **HyperSoft Code** en el CECyT 9 "Juan de Dios Bátiz" (IPN).
+A web system for stationery shops, built in 2019 by the **HyperSoft Code** team at CECyT 9 "Juan de Dios Bátiz" (IPN, Mexico).
 
-Los dueños llevan el inventario, registran ventas y administran usuarios. Lo más interesante es el simulador: eliges un punto en el mapa de la alcaldía Magdalena Contreras y el sistema lo compara con las escuelas cercanas para ayudarte a decidir si conviene abrir una papelería ahí. Los administradores definen las zonas y ven gráficas del uso.
+Shop owners manage inventory, record sales and handle users. The most interesting part is the simulator: you pick a spot on the map of the Magdalena Contreras borough in Mexico City, and the system weighs it against nearby schools to help you decide whether it's worth opening a stationery shop there. Administrators define the zones and see usage charts.
 
-## Estructura
+## Structure
 
 ```
-src/java/Controller/  conexión, validaciones, correo y lógica de inventario
-src/java/Model/       servlets (alta de productos, usuarios, ventas…)
-web/                  páginas JSP, estilos, scripts y librerías (web/jar)
-database/Hyper.sql    esquema de la base de datos
+src/java/Controller/  database connection, validation, email and inventory logic
+src/java/Model/       servlets (products, users, sales…)
+web/                  JSP pages, styles, scripts and libraries (web/jar)
+database/Hyper.sql    database schema
 ```
 
-## Correr
+## Running
 
-1. Abre la carpeta como proyecto web en NetBeans (Java 8 + Apache Tomcat).
-2. Crea la base con `database/Hyper.sql`.
-3. Define `DB_USER`, `DB_PASSWORD` y `MAIL_PASS` como variables de entorno.
-4. Pon tu llave de Google Maps en `web/adminZones.jsp` y `web/simulator.jsp` (`TU_GOOGLE_MAPS_KEY`).
+1. Open the folder as a web project in NetBeans (Java 8 + Apache Tomcat).
+2. Create the database with `database/Hyper.sql`.
+3. Set `DB_USER`, `DB_PASSWORD` and `MAIL_PASS` as environment variables.
+4. Put your Google Maps key in `web/adminZones.jsp` and `web/simulator.jsp` (`TU_GOOGLE_MAPS_KEY`).
 
-## Tecnologías
+## Tech stack
 
 Java, JSP, Servlets, MySQL, JavaMail, Google Maps JavaScript API, Morris.js
 
-> Proyecto escolar de 2019. El código se conserva tal como se entregó, solo se quitaron credenciales y archivos generados.
+> School project from 2019. The code is kept as it was delivered; only credentials and generated files were removed.
